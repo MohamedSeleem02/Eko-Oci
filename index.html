@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Eko-Oči</title>
+<link rel="icon" href="images/logo.png">
+<meta name="claude:search" content="Bilingual Croatian and English website for Eko-Oči, a family farm in Baška Voda, Croatia selling organic honey and olive oil. Sections: hero, product shop with honey and olive oil filter, our story, photo gallery, awards, and a contact form. Cream and amber look with serif headings.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Nunito+Sans:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="prog" id="prog"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+<symbol id="phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></symbol>
+<symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+<symbol id="leaf" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10z"/><path d="M2 21c0-3 1.9-5.5 6-7"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+<symbol id="drop" viewBox="0 0 24 24"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></symbol>
+<symbol id="medal" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 8 5-3 5 3-1.5-8"/></symbol>
+<symbol id="cart" viewBox="0 0 24 24"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2 3h3l2.7 12.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 7H6"/></symbol>
+<symbol id="send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></symbol>
+</defs></svg>
+
+<header><div class="w">
+<a class="logo" href="#home" aria-label="Eko-Oči"><img src="images/logo.png" alt="Eko-Oči"></a>
+<nav><a href="#home" data-i="nHome"></a><a href="#products" data-i="nProd"></a><a href="#story" data-i="nStory"></a><a href="#contact" data-i="nContact"></a></nav>
+<div class="lang" role="group" aria-label="Language"><button data-l="hr" aria-pressed="true">HR</button><button data-l="en" aria-pressed="false">EN</button></div>
+<a class="cart" href="#products" aria-live="polite"><svg class="ic"><use href="#cart"/></svg><span id="cc">0</span></a>
+</div></header>
+
+<main>
+<section class="hero" id="home"><div class="w">
+<h1><span data-i="h1a"></span> <em data-i="h1b"></em></h1>
+<p data-i="heroP"></p>
+<div class="btns"><a class="btn" href="#story" data-i="cta1"></a><a class="btn gh" href="#products" data-i="cta2"></a></div>
+</div><a class="cue" href="#products" aria-label="Scroll"><i></i></a></section>
+
+<section id="products"><div class="w">
+<div class="hd"><h2><span data-i="pT1"></span> <em data-i="pT2"></em></h2><p data-i="pSub"></p></div>
+<div class="fl"><button data-f="all" aria-pressed="true" data-i="fAll"></button><button data-f="honey" aria-pressed="false" data-i="fHoney"></button><button data-f="oil" aria-pressed="false" data-i="fOil"></button></div>
+<div class="grid" id="grid"></div>
+</div></section>
+
+<section class="story" id="story"><div class="w sg">
+<div class="col"><div><img data-img="tata" alt=""></div><div><img data-img="frames" alt=""></div><div><img data-img="pcele2" alt=""></div><div><img data-img="pcele" alt=""></div></div>
+<div>
+<div class="eb" style="justify-content:flex-start" data-i="sEb"></div>
+<h2><span data-i="sT1"></span><br><em data-i="sT2"></em></h2>
+<p data-i="sP1"></p><p data-i="sP2"></p>
+<div class="fts">
+<div class="ft"><i><svg class="ic"><use href="#heart"/></svg></i><div><b data-i="v1t"></b><span data-i="v1d"></span></div></div>
+<div class="ft"><i><svg class="ic"><use href="#sun"/></svg></i><div><b data-i="v2t"></b><span data-i="v2d"></span></div></div>
+<div class="ft"><i><svg class="ic"><use href="#drop"/></svg></i><div><b data-i="v3t"></b><span data-i="v3d"></span></div></div>
+<div class="ft"><i><svg class="ic"><use href="#medal"/></svg></i><div><b data-i="v4t"></b><span data-i="v4d"></span></div></div>
+</div></div>
+</div></section>
+
+<section><div class="w">
+<div class="hd"><div class="eb" data-i="gEb"></div><h2><span data-i="gT1"></span> <em data-i="gT2"></em></h2></div>
+<div class="gal">
+<img class="tata" data-img="tata" data-lb alt=""><img class="side" data-img="side" data-lb alt=""><img class="mag" data-img="mag" data-lb alt="">
+<img class="sve" data-img="sve" data-lb alt=""><img class="frames" data-img="frames" data-lb alt=""><img class="pcele2" data-img="pcele2" data-lb alt=""><img class="nad" data-img="nad" data-lb alt="">
+<img data-img="b450" data-lb alt=""><img data-img="pcele" data-lb alt=""><img data-img="l450" data-lb alt=""><img data-img="cv" data-lb alt="">
+</div>
+<div class="aw">
+<div class="ac"><img data-img="d22" data-lb alt=""><div class="ab"><small><svg class="ic"><use href="#medal"/></svg><span data-i="gold"></span></small><b data-i="a1t"></b><span data-i="a1d"></span><span>Split</span></div></div>
+<div class="ac"><img data-img="d25" data-lb alt=""><div class="ab"><small><svg class="ic"><use href="#medal"/></svg><span data-i="gold"></span></small><b data-i="a2t"></b><span data-i="a2d"></span><span>Dugopolje</span></div></div>
+<div class="ac"><img data-img="an" data-lb alt=""><div class="ab"><small><svg class="ic"><use href="#medal"/></svg><span data-i="gold"></span></small><b data-i="a3t"></b><span data-i="a3d"></span><span data-i="a3p"></span></div></div>
+</div></div></section>
+
+<section class="contact" id="contact"><div class="w">
+<div class="hd"><div class="eb" data-i="cEb"></div><h2><span data-i="cT1"></span> <em data-i="cT2"></em></h2></div>
+<div class="cg">
+<div class="info">
+<div><i><svg class="ic"><use href="#pin"/></svg></i><b data-i="visit"></b>Bratuš 33<br>Baška Voda<br><br><a target="_blank" rel="noopener" href="https://maps.google.com/?q=Bratuš+33+Baška+Voda" data-i="maps"></a></div>
+<div><i><svg class="ic"><use href="#phone"/></svg></i><b data-i="call"></b><a href="tel:+385982879480" style="color:inherit">+385 98 287 948</a></div>
+<div><i><svg class="ic"><use href="#mail"/></svg></i><b data-i="write"></b><a href="mailto:opgekooci@gmail.com" style="color:inherit">opgekooci@gmail.com</a></div>
+<div><i><svg class="ic"><use href="#clock"/></svg></i><b data-i="hours"></b><span data-i="hoursD"></span><br>08:00 – 24:00</div>
+</div>
+<form id="f">
+<h3 data-i="fT"></h3>
+<label><span data-i="lName"></span><input id="n" data-ph="phName" required></label>
+<label><span data-i="lMail"></span><input id="e" type="email" data-ph="phMail" required></label>
+<label><span data-i="lMsg"></span><textarea id="m" rows="4" data-ph="phMsg" required></textarea></label>
+<button class="btn" type="submit"><svg class="ic"><use href="#send"/></svg><span data-i="send"></span></button>
+<p id="ok"></p>
+</form>
+</div></div></section>
+</main>
+
+<footer><div class="w">
+<a class="logo footlogo" href="#home" aria-label="Eko-Oči"><img src="images/logo.png" alt="Eko-Oči"></a>
+<nav><a href="#products" data-i="nProd"></a><a href="#story" data-i="nStory"></a><a href="#contact" data-i="nContact"></a></nav>
+<span data-i="rights"></span>
+</div></footer>
+<div class="lbx" id="lbx"><img alt=""></div>
+
+<script src="js/main.js"></script>
+</body>
+</html>
