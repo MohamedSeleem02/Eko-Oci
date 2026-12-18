@@ -38,8 +38,8 @@ gEb:"Gallery",gT1:"Our",gT2:"moments",aEb:"Recognition and awards",aT1:"Award-wi
 cEb:"Get in touch",cT1:"We’d love to",cT2:"hear from you",visit:"Visit us",maps:"Open in Google Maps →",call:"Call us",write:"Write to us",hours:"Farm visits",hoursD:"Every day",
 fT:"Send us a message",lName:"Your name",lMail:"Email address",lMsg:"Your message",send:"Send message",phName:"John Smith",phMail:"john@example.com",phMsg:"I’m interested in ordering your products...",ok:"Opening your email app to finish sending.",rights:"© 2026 Eko-Oči. All rights reserved."}
 };
-Object.assign(T.hr,{cartT:"Košarica",cartEmpty:"Košarica je prazna.",sub:"Međuzbroj",toCo:"Nastavi na narudžbu",back:"← Natrag na proizvode",coT:"Narudžba",coSub:"Ispunite podatke. Javit ćemo vam se radi potvrde narudžbe, plaćanja i dostave.",cName:"Ime i prezime",cMail:"E-mail adresa",cTel:"Telefon",cAddr:"Adresa",cZip:"Poštanski broj",cCity:"Grad",cNote:"Napomena (nije obavezno)",place:"Pošalji narudžbu",sending:"Šaljemo...",sumT:"Vaša narudžba",total:"Ukupno",doneT:"Hvala na narudžbi!",doneP:"Primili smo vašu narudžbu i javit ćemo vam se uskoro na e-mail ili telefon.",doneB:"Natrag na početnu",err:"Slanje nije uspjelo. Pokušajte ponovno ili pošaljite e-poštom:",errL:"otvori e-poštu",emptyCo:"Dodajte proizvode u košaricu prije narudžbe.",msgOk:"Poruka je poslana. Hvala!"});
-Object.assign(T.en,{cartT:"Cart",cartEmpty:"Your cart is empty.",sub:"Subtotal",toCo:"Continue to order",back:"← Back to products",coT:"Order",coSub:"Fill in your details. We will contact you to confirm the order, payment and delivery.",cName:"Full name",cMail:"Email address",cTel:"Phone",cAddr:"Address",cZip:"Postal code",cCity:"City",cNote:"Note (optional)",place:"Send order",sending:"Sending...",sumT:"Your order",total:"Total",doneT:"Thank you for your order!",doneP:"We have received your order and will contact you soon by email or phone.",doneB:"Back to home",err:"Sending failed. Please try again or send by email:",errL:"open email",emptyCo:"Add products to your cart before ordering.",msgOk:"Message sent. Thank you!"});
+Object.assign(T.hr,{cartT:"Košarica",cartEmpty:"Košarica je prazna.",sub:"Međuzbroj",toCo:"Nastavi na narudžbu",back:"← Natrag na proizvode",coT:"Narudžba",coSub:"Ispunite podatke za dostavu. Plaćanje je pouzećem, gotovinom pri preuzimanju. Javit ćemo vam se radi potvrde narudžbe.",cod:"Plaćanje pouzećem (gotovinom pri preuzimanju)",cName:"Ime i prezime",cMail:"E-mail adresa",cTel:"Telefon",cAddr:"Adresa",cZip:"Poštanski broj",cCity:"Grad",cNote:"Napomena (nije obavezno)",place:"Pošalji narudžbu",sending:"Šaljemo...",sumT:"Vaša narudžba",total:"Ukupno",doneT:"Hvala na narudžbi!",doneP:"Primili smo vašu narudžbu i javit ćemo vam se uskoro na e-mail ili telefon.",doneB:"Natrag na početnu",err:"Slanje nije uspjelo. Pokušajte ponovno ili pošaljite e-poštom:",errL:"otvori e-poštu",emptyCo:"Dodajte proizvode u košaricu prije narudžbe.",msgOk:"Poruka je poslana. Hvala!"});
+Object.assign(T.en,{cartT:"Cart",cartEmpty:"Your cart is empty.",sub:"Subtotal",toCo:"Continue to order",back:"← Back to products",coT:"Order",coSub:"Fill in your delivery details. Payment is cash on delivery. We will contact you to confirm your order.",cod:"Cash on delivery",cName:"Full name",cMail:"Email address",cTel:"Phone",cAddr:"Address",cZip:"Postal code",cCity:"City",cNote:"Note (optional)",place:"Send order",sending:"Sending...",sumT:"Your order",total:"Total",doneT:"Thank you for your order!",doneP:"We have received your order and will contact you soon by email or phone.",doneB:"Back to home",err:"Sending failed. Please try again or send by email:",errL:"open email",emptyCo:"Add products to your cart before ordering.",msgOk:"Message sent. Thank you!"});
 var P=[["b","honey","450g",8,"b450"],["l","honey","450g",8,"l450"],["b","honey","900g",15,"b900",1],["l","honey","900g",15,"l900",1],["cv","honey","450g",10,"cv"],["vr","honey","330g",10,"vr",0,"center 68%"],["o","oil","0,25 L",8,"oil",0,"center 50%"],["o","oil","0,5 L",15,"oil",0,"center 50%"]];
 var lang="hr",flt="all",cnt=0;
 try{var s=localStorage.getItem("eo-lang");if(s&&T[s])lang=s}catch(e){}
@@ -60,11 +60,12 @@ var n=count(),t=T[lang],cc=document.getElementById("cc");cc.textContent=n;
 if(pop){var c=cc.parentNode;c.classList.remove("pop");void c.offsetWidth;c.classList.add("pop")}
 document.getElementById("dl").innerHTML=n?rows():'<p class="em">'+t.cartEmpty+'</p>';
 document.getElementById("df").innerHTML=n?'<div class="tt"><span>'+t.sub+'</span><b>'+money(total())+'</b></div><a class="btn" href="#checkout" data-close>'+t.toCo+'</a>':'';
-document.getElementById("sum").innerHTML=n?'<h3>'+t.sumT+'</h3>'+rows()+'<div class="tt" style="padding-top:16px"><span>'+t.total+'</span><b>'+money(total())+'</b></div>':'<p class="em">'+t.emptyCo+'</p>';
+document.getElementById("sum").innerHTML=n?'<h3>'+t.sumT+'</h3>'+rows()+'<div class="tt" style="padding-top:16px"><span>'+t.total+'</span><b>'+money(total())+'</b></div><p class="em" style="padding:10px 0 0">'+t.cod+'</p>':'<p class="em">'+t.emptyCo+'</p>';
 }
 function add(a){var k=a.dataset.add;cart[k]=Math.min(99,(cart[k]||0)+1);save();drawCart(1);a.classList.add("ok");a.innerHTML=CHECK+T[lang].ok1;clearTimeout(a._t);a._t=setTimeout(function(){a.classList.remove("ok");a.innerHTML=CART+T[lang].add},1400)}
-function dr(on){document.body.classList.toggle("dr",on);document.getElementById("drawer").setAttribute("aria-hidden",!on)}
-function send(o,ok,fail){fetch("https://formsubmit.co/ajax/"+MAIL,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(o)}).then(function(r){return r.json()}).then(function(j){if(j&&(j.success===true||j.success==="true"))ok();else fail()}).catch(fail)}
+function dr(on){document.body.classList.toggle("dr",on);document.documentElement.classList.toggle("lb",on);document.getElementById("drawer").setAttribute("aria-hidden",!on)}
+function send(o,ok,fail){fetch("https://formsubmit.co/ajax/"+MAIL,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(o)}).then(function(r){return r.json().catch(function(){return{message:"HTTP "+r.status}})}).then(function(j){if(j&&(j.success===true||j.success==="true"))ok();else{console.error("FormSubmit:",j);fail(j&&j.message||"")}}).catch(function(x){console.error(x);fail(String(x&&x.message||x))})}
+function showErr(m,o,txt,why){showErr(m,o,txt,why);if(why){var s=document.createElement("small");s.style.display="block";s.style.marginTop="6px";s.textContent=why;m.appendChild(s)}}
 function mailto(o,body){return 'mailto:'+MAIL+'?subject='+encodeURIComponent(o._subject)+'&body='+encodeURIComponent(body)}
 function route(){var on=location.hash==="#checkout",d=document.getElementById("done"),c=document.getElementById("cog");
 document.body.classList.toggle("co-on",on);
@@ -88,24 +89,27 @@ document.addEventListener("click",function(e){
 var l=e.target.closest("[data-l]");if(l){if(l.dataset.l===lang)return;lang=l.dataset.l;try{localStorage.setItem("eo-lang",lang)}catch(x){}document.body.classList.add("sw");setTimeout(function(){render(1);document.body.classList.remove("sw")},170);return}
 var f=e.target.closest("[data-f]");if(f){if(f.dataset.f===flt)return;flt=f.dataset.f;var gr=document.getElementById("grid");gr.classList.add("out");document.querySelectorAll(".fl button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.f===flt)});setTimeout(function(){render();gr.classList.remove("out")},260);return}
 var q=e.target.closest("[data-q]");if(q){var s=q.dataset.q.split("|"),k=s[0];cart[k]=Math.min(99,(cart[k]||0)+Number(s[1]));if(cart[k]<=0)delete cart[k];save();drawCart();return}
+if(e.target.closest("#mb")){var o2=hd.classList.toggle("mo");document.getElementById("mb").setAttribute("aria-expanded",o2);return}
+if(e.target.closest("header nav a"))hd.classList.remove("mo");
 if(e.target.closest("#cartBtn")){dr(true);return}
 if(e.target.closest("#scrim,#dx,[data-close]"))dr(false);
 var a=e.target.closest("[data-add]");if(a){add(a);return}
-var z=e.target.closest("[data-lb]");var bx=document.getElementById("lbx");
-if(z){bx.firstChild.src=z.src;bx.classList.add("on")}else if(bx.contains(e.target))bx.classList.remove("on")});
-document.addEventListener("keydown",function(e){if(e.key==="Escape"){document.getElementById("lbx").classList.remove("on");dr(false)}});
+var z=e.target.closest("[data-lb]"),bx=document.getElementById("lbx");
+if(z){bx.querySelector("img").src=z.src;bx.scrollTop=0;bx.classList.add("on");document.documentElement.classList.add("lb")}
+else if(e.target===bx||e.target.closest("#lx")){bx.classList.remove("on");document.documentElement.classList.remove("lb")}});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){document.getElementById("lbx").classList.remove("on");document.documentElement.classList.remove("lb");dr(false)}});
 document.getElementById("f").addEventListener("submit",function(e){e.preventDefault();
 var f=this,b=f.querySelector(".btn"),m=document.getElementById("ok"),o={_subject:"Nova poruka – Eko-Oči",_template:"table",_captcha:"false","Ime":document.getElementById("n").value,email:document.getElementById("e").value,"Poruka":document.getElementById("m").value};
 b.disabled=true;m.textContent="";
-send(o,function(){f.reset();b.disabled=false;m.textContent=T[lang].msgOk},function(){b.disabled=false;m.innerHTML=T[lang].err+' <a style="color:var(--gold)" href="'+mailto(o,o["Poruka"]+"\n\n"+o["Ime"])+'">'+T[lang].errL+'</a>'})});
+send(o,function(){f.reset();b.disabled=false;m.textContent=T[lang].msgOk},function(why){b.disabled=false;showErr(m,o,o["Poruka"]+"\n\n"+o["Ime"],why)})});
 document.getElementById("of").addEventListener("submit",function(e){e.preventDefault();
 if(!count())return;
 var f=this,b=f.querySelector(".btn"),m=document.getElementById("ook"),v=function(n){return f.elements[n].value.trim()};
 var lines=Object.keys(cart).map(function(k){return cart[k]+" × "+ptitle(P[k],"hr")+" – "+money(P[k][3]*cart[k])}).join("\n");
-var o={_subject:"Nova narudžba – Eko-Oči",_template:"table",_captcha:"false","Ime i prezime":v("name"),email:v("email"),"Telefon":v("tel"),"Adresa":v("addr"),"Poštanski broj":v("zip"),"Grad":v("city"),"Napomena":v("note"),"Narudžba":lines,"Ukupno":money(total())};
+var o={_subject:"Nova narudžba – Eko-Oči",_template:"table",_captcha:"false","Ime i prezime":v("name"),email:v("email"),"Telefon":v("tel"),"Adresa":v("addr"),"Poštanski broj":v("zip"),"Grad":v("city"),"Napomena":v("note"),"Narudžba":lines,"Ukupno":money(total()),"Plaćanje":"Pouzećem (gotovina pri preuzimanju)"};
 b.disabled=true;b.textContent=T[lang].sending;m.textContent="";
 send(o,function(){cart={};save();drawCart();f.reset();b.disabled=false;b.textContent=T[lang].place;document.getElementById("cog").hidden=true;document.getElementById("done").hidden=false;scrollTo(0,0)},
-function(){b.disabled=false;b.textContent=T[lang].place;var txt=Object.keys(o).filter(function(k){return k[0]!=="_"}).map(function(k){return k+": "+o[k]}).join("\n");m.innerHTML=T[lang].err+' <a href="'+mailto(o,txt)+'">'+T[lang].errL+'</a>'})});
+function(why){b.disabled=false;b.textContent=T[lang].place;var txt=Object.keys(o).filter(function(k){return k[0]!=="_"}).map(function(k){return k+": "+o[k]}).join("\n");m.innerHTML=T[lang].err+' <a href="'+mailto(o,txt)+'">'+T[lang].errL+'</a>'})});
 var io="IntersectionObserver" in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.12,rootMargin:"0px 0px -6% 0px"}):null;
 function reveal(el){if(io)io.observe(el);else el.classList.add("in")}
 document.querySelectorAll(".hd,.col>div,.story .sg>div:last-child>*,.ft,.gal img,.ac,.info>div,.contact form,.hero h1,.hero p,.hero .btns").forEach(function(el){el.classList.add("rv");el.style.setProperty("--d",(Array.prototype.indexOf.call(el.parentNode.children,el)%4*90)+"ms");reveal(el)});
@@ -113,5 +117,6 @@ var hd=document.querySelector("header"),hero=document.getElementById("home"),hb=
 function onS(){var s=scrollY;hd.classList.toggle("sc",s>8);if(!RM&&s<innerHeight*1.2){hero.style.setProperty("--py",(s*.18)+"px");hb.style.opacity=Math.max(0,1-s/(innerHeight*.75));hb.style.transform="translateY("+(s*.08)+"px)"}}
 addEventListener("scroll",function(){requestAnimationFrame(onS)},{passive:true});
 if(io){var links=document.querySelectorAll("header nav a"),so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)links.forEach(function(a){a.classList.toggle("act",a.getAttribute("href")==="#"+e.target.id)})})},{rootMargin:"-45% 0px -50% 0px"});document.querySelectorAll("main section[id]").forEach(function(s){so.observe(s)})}
+document.addEventListener("pointermove",function(e){var b=e.target.closest&&e.target.closest(".btn");if(b){var r=b.getBoundingClientRect();b.style.setProperty("--mx",e.clientX-r.left+"px");b.style.setProperty("--my",e.clientY-r.top+"px")}},{passive:true});
 render();route();
-document.getElementById("home").style.setProperty("--hbg","url("+IMG.tata+")");
+document.getElementById("home").style.setProperty("--hbg","url("+new URL(IMG.tata,location.href).href+")");
