@@ -97,7 +97,7 @@ header nav a{transition:color .3s}header nav a:hover,header nav a.act{color:var(
 .lang button{transition:background .3s,color .3s}
 .cart{border:0;cursor:pointer;font-family:inherit}.cart.pop{animation:pop .45s var(--e)}@keyframes pop{40%{transform:scale(1.12)}}
 .hero{overflow:hidden}
-.hero:before{background:var(--hbg) center 42%/cover;inset:-6% 0;transform:translate3d(0,var(--py,0px),0);will-change:transform}
+.hero:before{background:var(--hbg,url("../images/tata.webp")) center 42%/cover;inset:-6% 0;transform:translate3d(0,var(--py,0px),0);will-change:transform}
 .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#1c1209d9,#1c120980 60%,#1c120940)}
 .hero .w{z-index:1;will-change:opacity,transform}.hero h1{font-size:clamp(36px,5.6vw,68px);max-width:20ch}.js .hero .rv{transition-duration:1.4s}
 .btn{transition:background .3s,filter .3s,transform .25s var(--e)}.btn:hover{filter:brightness(1.08)}.btn:active{transform:scale(.97)}
@@ -153,3 +153,5 @@ header.mo nav{opacity:1;visibility:visible;transform:none}header nav a{font-size
 .hero .w{width:100%}
 .ac img{height:250px}.aw .ac:nth-child(1) img{object-position:center 46%}.aw .ac:nth-child(2) img{object-position:center 52%}.aw .ac:nth-child(3) img{object-position:center 20%}
 @media(max-width:900px){.hero{align-items:flex-end;padding:100px 0 64px}.hero:before{background-position:center 30%}}
+.drawer{visibility:hidden;transition:transform .55s var(--e),visibility .55s}body.dr .drawer{visibility:visible}
+.info a[href^="tel"],.info a[href^="mailto"]{color:inherit}

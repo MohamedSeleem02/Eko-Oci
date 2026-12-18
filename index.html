@@ -5,9 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Eko-Oči</title>
 <link rel="icon" href="images/logo.png">
-<meta name="claude:search" content="Bilingual Croatian and English website for Eko-Oči, a family farm in Baška Voda, Croatia selling organic honey and olive oil. Sections: hero, product shop with honey and olive oil filter, our story, photo gallery, awards, and a contact form. Cream and amber look with serif headings.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Nunito+Sans:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="css/style.css">
+<meta name="description" content="Eko-Oči, obiteljsko gospodarstvo iz Baške Vode: eko med (bagrem, lipa, vrijes, cvjetni) i ekstra djevičansko maslinovo ulje. Naručite izravno od proizvođača.">
+<link rel="canonical" href="https://mohamedseleem02.github.io/Eko-Oci/">
+<meta property="og:type" content="website"><meta property="og:locale" content="hr_HR"><meta property="og:title" content="Eko-Oči | Med i maslinovo ulje"><meta property="og:description" content="Eko med i ekstra djevičansko maslinovo ulje s obiteljskog gospodarstva iz Baške Vode."><meta property="og:url" content="https://mohamedseleem02.github.io/Eko-Oci/"><meta property="og:image" content="https://mohamedseleem02.github.io/Eko-Oci/images/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="image" href="images/tata.webp" fetchpriority="high">
 </head>
 <body>
 
@@ -28,8 +33,8 @@
 <header><div class="w">
 <a class="logo" href="#home" aria-label="Eko-Oči"><img src="images/logo.png" alt="Eko-Oči"></a>
 <nav><a href="#home" data-i="nHome"></a><a href="#products" data-i="nProd"></a><a href="#story" data-i="nStory"></a><a href="#contact" data-i="nContact"></a></nav>
-<div class="lang" role="group" aria-label="Language"><button data-l="hr" aria-pressed="true">HR</button><button data-l="en" aria-pressed="false">EN</button></div>
-<button class="cart" id="cartBtn" type="button" aria-label="Cart"><svg class="ic"><use href="#cart"/></svg><span id="cc">0</span></button><button class="mb" id="mb" type="button" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
+<div class="lang" role="group" aria-label="Language"><button data-l="hr" lang="hr" aria-label="Hrvatski" aria-pressed="true">HR</button><button data-l="en" lang="en" aria-label="English" aria-pressed="false">EN</button></div>
+<button class="cart" id="cartBtn" type="button" aria-label="Cart"><svg class="ic"><use href="#cart"/></svg><span id="cc" aria-live="polite">0</span></button><button class="mb" id="mb" type="button" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
 </div></header>
 
 <main>
@@ -41,8 +46,8 @@
 
 <section id="products"><div class="w">
 <div class="hd"><h2><span data-i="pT1"></span> <em data-i="pT2"></em></h2><p data-i="pSub"></p></div>
-<div class="fl"><button data-f="all" aria-pressed="true" data-i="fAll"></button><button data-f="honey" aria-pressed="false" data-i="fHoney"></button><button data-f="oil" aria-pressed="false" data-i="fOil"></button></div>
-<div class="grid" id="grid"></div>
+<div class="fl"><button data-f="all" aria-controls="grid" aria-pressed="true" data-i="fAll"></button><button data-f="honey" aria-controls="grid" aria-pressed="false" data-i="fHoney"></button><button data-f="oil" aria-controls="grid" aria-pressed="false" data-i="fOil"></button></div>
+<div class="grid" id="grid" aria-live="polite"></div>
 </div></section>
 
 <section class="story" id="story"><div class="w sg">
@@ -81,30 +86,30 @@
 <div class="cg">
 <div class="info">
 <div><i><svg class="ic"><use href="#pin"/></svg></i><b data-i="visit"></b>21320 Baška Voda<br>Hrvatska<br><br><a target="_blank" rel="noopener" href="https://maps.google.com/?q=Baška+Voda+21320" data-i="maps"></a></div>
-<div><i><svg class="ic"><use href="#phone"/></svg></i><b data-i="call"></b><a href="tel:+385982879480" style="color:inherit">+385 98 287 948</a></div>
-<div><i><svg class="ic"><use href="#mail"/></svg></i><b data-i="write"></b><a href="mailto:opgekooci@gmail.com" style="color:inherit">opgekooci@gmail.com</a></div>
+<div><i><svg class="ic"><use href="#phone"/></svg></i><b data-i="call"></b><a href="tel:+385982879480">+385 98 287 948</a></div>
+<div><i><svg class="ic"><use href="#mail"/></svg></i><b data-i="write"></b><a href="mailto:opgekooci@gmail.com">opgekooci@gmail.com</a></div>
 <div><i><svg class="ic"><use href="#clock"/></svg></i><b data-i="hours"></b><span data-i="hoursD"></span><br>08:00 – 24:00</div>
 </div>
-<form id="f">
+<form id="f"><input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
 <h3 data-i="fT"></h3>
 <label><span data-i="lName"></span><input id="n" data-ph="phName" required></label>
 <label><span data-i="lMail"></span><input id="e" type="email" data-ph="phMail" required></label>
 <label><span data-i="lMsg"></span><textarea id="m" rows="4" data-ph="phMsg" required></textarea></label>
 <button class="btn" type="submit"><svg class="ic"><use href="#send"/></svg><span data-i="send"></span></button>
-<p id="ok"></p>
+<p id="ok" role="status"></p>
 </form>
 </div></div></section>
 <section class="co" id="checkout"><div class="w">
 <a class="back" href="#products" data-i="back"></a>
 <div id="cog"><h2 data-i="coT"></h2><p class="cs" data-i="coSub"></p>
-<div class="cog"><form id="of">
+<div class="cog"><form id="of"><input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
 <label><span data-i="cName"></span><input name="name" autocomplete="name" required></label>
 <label><span data-i="cMail"></span><input name="email" type="email" autocomplete="email" required></label>
 <label><span data-i="cTel"></span><input name="tel" type="tel" autocomplete="tel" required></label>
 <label><span data-i="cAddr"></span><input name="addr" autocomplete="street-address" required></label>
 <div class="two"><label><span data-i="cZip"></span><input name="zip" autocomplete="postal-code" required></label><label><span data-i="cCity"></span><input name="city" autocomplete="address-level2" required></label></div>
 <label><span data-i="cNote"></span><textarea name="note" rows="3"></textarea></label>
-<button class="btn" type="submit" data-i="place"></button><p id="ook" class="em"></p>
+<button class="btn" type="submit" data-i="place"></button><p id="ook" class="em" role="status"></p>
 </form><div class="sum" id="sum"></div></div></div>
 <div class="done" id="done" hidden><h2 data-i="doneT"></h2><p data-i="doneP"></p><a class="btn" href="#home" data-i="doneB"></a></div>
 </div></section>
@@ -116,8 +121,8 @@
 <span data-i="rights"></span>
 </div></footer>
 <div class="scrim" id="scrim"></div>
-<aside class="drawer" id="drawer" aria-hidden="true"><div class="dh"><h3 data-i="cartT"></h3><button class="x" id="dx" type="button" aria-label="Close">×</button></div><div class="dl" id="dl"></div><div class="df" id="df"></div></aside>
-<div class="lbx" id="lbx"><button class="lx" id="lx" type="button" aria-label="Close">×</button><img alt=""></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle" aria-hidden="true"><div class="dh"><h3 id="cartTitle" data-i="cartT"></h3><button class="x" id="dx" type="button" aria-label="Close">×</button></div><div class="dl" id="dl"></div><div class="df" id="df"></div></aside>
+<div class="lbx" id="lbx" role="dialog" aria-modal="true" aria-label="Photo"><button class="lx" id="lx" type="button" aria-label="Close">×</button><img alt=""></div>
 
 <script src="js/main.js"></script>
 </body>
